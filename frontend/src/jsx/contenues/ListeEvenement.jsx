@@ -3,6 +3,9 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../../css/style.css";
 import NavBarInterface from "../navaBar/NavBarInterfaceOrg";
+import { CiEdit } from "react-icons/ci";
+import { MdDeleteForever } from "react-icons/md";
+import { Link } from "react-router-dom";
 
 function ListeEvent() {
   const [evenements, setEvenements] = useState([]);
@@ -50,6 +53,7 @@ function ListeEvent() {
                 <th>PAF</th>
                 <th>Sponsor</th>
                 <th>Image</th>
+                <th colSpan={2}> Action </th>
               </tr>
             </thead>
             <tbody>
@@ -73,6 +77,19 @@ function ListeEvent() {
                         height="50"
                         className="rounded shadow-sm"
                       />
+                    </td>
+                    <td>
+                      <Link to={`/ModifierEvenement/${evt.id}`}>
+                        <button>
+                          <CiEdit />
+                        </button>
+                      </Link>
+                    </td>
+                    <td>
+                      <button>
+                        <MdDeleteForever className="bg-red"/>
+                      </button>
+                      
                     </td>
                   </tr>
                 ))

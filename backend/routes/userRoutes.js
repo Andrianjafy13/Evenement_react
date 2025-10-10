@@ -4,6 +4,7 @@ import { Op } from "sequelize";
 import { loginUser, registerUser } from "../controllers/userController.js";
 import { ajoutEvent, achatBillet } from "../controllers/ajoutController.js";
 import Evenement from "../models/AjoutEvent.js";
+import { getEvenementId, modifier } from "../controllers/modifierSuprim.js";
 
 const router = express.Router();
 
@@ -19,6 +20,9 @@ router.post("/register", registerUser);
 router.post("/Connecter",loginUser);
 router.post("/AjouterEvent", upload.single("image"),ajoutEvent);
 router.post("/AchatBillet",achatBillet);
+router.put("/ModifierEvenement/:id", upload.single("image"), modifier);
+
+router.get("/Get/:id", getEvenementId);
 
 
 // Router pour get

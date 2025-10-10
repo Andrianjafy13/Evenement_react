@@ -6,6 +6,7 @@ import "../../css/style.css";
 import NavBarInterface from "../navaBar/NavBarInterface";
 
 
+
 function AcheterBillet() {
 
     const location = useLocation();
