@@ -64,10 +64,10 @@ function AjouterEvenement() {
   const minDate = today.toISOString().split("T")[0];
 
   return (
-    <div className="register-container d-flex justify-content-center align-items-center">
+    <div>
       <NavBarInterface/>
-      <div className="register-card shadow-lg p-4 rounded">
-        <h2 className="text-center mb-4">Ajouter un Événement</h2>
+      <div className="register-card shadow-lg p-4 rounded ml-120 ">
+        <h2 className="text-center">Ajouter un Événement</h2>
 
         {/* Message */}
         {message && <p className="text-center">{message}</p>}

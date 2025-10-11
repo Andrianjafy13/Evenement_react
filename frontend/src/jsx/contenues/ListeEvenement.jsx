@@ -31,6 +31,25 @@ function ListeEvent() {
       .catch((err) => console.error("Erreur :", err));
   }, []);
 
+  const handleDelete = async (id) => {
+    if (window.confirm("Etes-vous supprimer cet evenement ?")){
+      try{
+        const response = await fetch(`http://localhost:5000/api/evenement/Supprimer/${id}`, {
+          method: "DELETE",
+        });
+        if(response.ok) {
+          alert("Evénement supprimé avec succès");
+          // Mettre à jour la liste des événements après suppression
+          setEvenements(evenements.filter(evt => evt.id !== id));
+        } else {
+          alert("Erreur lors de la suppression de l'événement");
+        }
+      }catch(error){
+        console.error("Erreur lors de la suppression :", error);
+      }
+    }
+  };
+
   return (
 
     <div>
@@ -86,7 +105,7 @@ function ListeEvent() {
                       </Link>
                     </td>
                     <td>
-                      <button>
+                      <button onClick={() => handleDelete(evt.id)}>
                         <MdDeleteForever className="bg-red"/>
                       </button>
                       
