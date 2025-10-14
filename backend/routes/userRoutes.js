@@ -4,6 +4,7 @@ import { Op } from "sequelize";
 import { loginUser, registerUser } from "../controllers/userController.js";
 import { ajoutEvent, achatBillet } from "../controllers/ajoutController.js";
 import Evenement from "../models/AjoutEvent.js";
+import Billet from "../models/AchatBillet.js";
 import { getEvenementId, modifier, suprimerEvenement } from "../controllers/modifierSuprim.js";
 
 const router = express.Router();
@@ -39,6 +40,9 @@ router.get("/count/:organisateurId", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// Compter par billet acheter
+
 
 // Liste des evenement publier sur le patie client
 router.get("/ListeEvents", async (req, res) => {
@@ -87,6 +91,22 @@ router.get("/ListeEvent/:organisateurId", async (req, res) => {
     res.json(event);
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+router.get("/ListAchat/:eventId", async (req, res) => {
+  try {
+    const eventId = req.params.eventId;
+    const event = await Billet.findAll({
+      where: {eventId},
+      order: [["createdAt","DESC"]]
+    });
+    if(event.length === 0) {
+      return res.json({ message: "Aucun Billets acheter" });
+    }
+    res.json(event);
+  }catch (error) {
+    res.status(500).json({ error: error.message });
   }
 });
 

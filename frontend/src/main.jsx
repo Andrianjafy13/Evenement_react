@@ -15,6 +15,7 @@ import Accueil from './jsx/contenues/Accueil.jsx';
 import Recherche from './jsx/contenues/Recherche.jsx';
 import AcheterBillet from './jsx/contenues/AcheterBillet.jsx';
 import Modifier from './jsx/contenues/Modifier.jsx';
+import ListeAchat from './jsx/contenues/ListeAchat.jsx';
 
 createRoot(document.getElementById('root')).render(
 
@@ -29,6 +30,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/Accueil Organisateur" element={<Dashboard />} />
         <Route path="/Ajout Evenement" element={< AjouterEvenement/>} />
         <Route path="/Liste Evenement" element={<ListeEvent/>} />
+        <Route path="/Liste Achat" element={<ListeAchat/>} />
         <Route path="/Acheter" element={<AcheterBillet/>} />
         <Route path="/ModifierEvenement/:id" element={<Modifier/>} />
     </Routes>

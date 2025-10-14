@@ -44,6 +44,7 @@ export const ajoutEvent = async (req, res) => {
         email,
         nombre,
         eventId: evenement.id
+        // organisateurId: evenement.organisateurId
       });
       res.status(201).json({
         message: "Achat de billet réussi",

@@ -36,7 +36,7 @@ function NavBarInterface () {
                             </Link>
                         </li>
                         <li>
-                            <Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline" to="#">
+                            <Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline" to="/Liste Achat">
                                 <i className="bi bi-cart-check me-1"></i> Liste d'achats
                             </Link>
                         </li>
