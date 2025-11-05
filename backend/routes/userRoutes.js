@@ -5,7 +5,7 @@ import { loginUser, registerUser } from "../controllers/userController.js";
 import { ajoutEvent, achatBillet } from "../controllers/ajoutController.js";
 import Evenement from "../models/AjoutEvent.js";
 import Billet from "../models/AchatBillet.js";
-import { getEvenementId, modifier, suprimerEvenement } from "../controllers/modifierSuprim.js";
+import { getAchatId, getEvenementId, modifier, suprimerAchat, suprimerEvenement } from "../controllers/modifierSuprim.js";
 
 const router = express.Router();
 
@@ -23,8 +23,10 @@ router.post("/AjouterEvent", upload.single("image"),ajoutEvent);
 router.post("/AchatBillet",achatBillet);
 router.put("/ModifierEvenement/:id", upload.single("image"), modifier);
 router.delete("/Supprimer/:id", suprimerEvenement);
+router.delete("/SuprimerBillet/:idAchat", suprimerAchat);
 
 router.get("/Get/:id", getEvenementId);
+router.get("/GetAchat/:idAchat", getAchatId);
 
 
 // Router pour get
@@ -42,7 +44,23 @@ router.get("/count/:organisateurId", async (req, res) => {
 });
 
 // Compter par billet acheter
-
+router.get("/countAchat/:organisateurId", async (req, res) => {
+  try {
+    const { organisateurId } = req.params;
+    const countsAchat = await Billet.count({
+      include: [
+        {
+          model: Evenement,
+          as: "Evenement",
+          where: { organisateurId: organisateurId}
+        },
+      ],
+    });
+    res.json({ total : countsAchat });
+  }catch (err) {
+    res.status(500).json({error: err.message});
+  }
+});
 
 // Liste des evenement publier sur le patie client
 router.get("/ListeEvents", async (req, res) => {
@@ -94,22 +112,31 @@ router.get("/ListeEvent/:organisateurId", async (req, res) => {
   }
 });
 
-router.get("/ListAchat/:eventId", async (req, res) => {
+router.get("/ListAchat/:organisateurId", async (req, res) => {
   try {
-    const eventId = req.params.eventId;
-    const event = await Billet.findAll({
-      where: {eventId},
-      order: [["createdAt","DESC"]]
+    const { organisateurId } = req.params;
+
+    const billets = await Billet.findAll({
+      include: [
+        {
+          model: Evenement,
+          as: "Evenement",
+          where: { organisateurId: organisateurId},
+          attributes: ["id", "titre"],
+        },
+      ],
     });
-    if(event.length === 0) {
-      return res.json({ message: "Aucun Billets acheter" });
+
+    if (!billets || billets.length === 0) {
+      return res.json({ message: "Aucun billet acheté pour cet organisateur." });
     }
-    res.json(event);
-  }catch (error) {
+
+    res.status(200).json(billets);
+  } catch (error) {
+    console.error("Erreur lors de la récupération des billets :", error);
     res.status(500).json({ error: error.message });
   }
 });
-
 // Recherche d'événements
 
 router.get("/recherche", async (req, res) => {

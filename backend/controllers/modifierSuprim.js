@@ -1,6 +1,7 @@
 import Evenement from "../models/AjoutEvent.js";
 import fs from "fs";
 import path from "path";
+import Billet from "../models/AchatBillet.js";
 
 export const getEvenementId = async (req, res) => {
     try {
@@ -72,3 +73,39 @@ export const modifier = async (req, res) => {
         res.status(500).json({message: "erreur server : ", error,message});
     }
   };
+
+
+  // Get IdAchat
+
+  export const getAchatId = async (req, res) => {
+    try {
+        const { idAchat } = req.params;
+        const achat = await Billet.findByPk(idAchat);
+        if (!achat) {
+            return res.status(404).json({message: "Billet non trouve"});
+        }
+        res.status(202).json(achat)
+    }catch (error) {
+        console.error("Erreur récupération billet:", error);
+        res.status(500).json({ message: "Erreur serveur" });
+    }
+};
+
+  // Suprimer Achat
+  export const suprimerAchat = async (req, res) => {
+    try {
+      const { idAchat } = req.params;
+      const achat = await Billet.findByPk(idAchat);
+      if(!achat) {
+        return res.status(404).json({message: "Aucune Billet"});
+      }
+      await achat.destroy();
+      res.status(202).json({message : "Billet suprimer avec succées !!!"});
+
+    } catch (error) {
+      console.error("Erreur de suprimer billet acheter : ", error);
+      res.status(500).json({message : "erreur server : ", error, message});
+    }
+  }; 
+
+  

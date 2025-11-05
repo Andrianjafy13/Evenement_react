@@ -37,6 +37,6 @@ Evenement.hasMany(Billet, {
 });
 Billet.belongsTo(Evenement, {
     foreignKey: "eventId",
-    as: "evenement"
+    as: "Evenement"
 })
 export default Billet;

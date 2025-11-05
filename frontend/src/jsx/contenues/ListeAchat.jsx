@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import NavBarInterface from '../navaBar/NavBarInterfaceOrg';
+import { CiEdit } from "react-icons/ci";
+import { MdDeleteForever } from "react-icons/md";
+import { Link } from "react-router-dom"; 
 
 function ListeAchat() {
     const [billet, setBillet] = useState([]);
@@ -7,9 +10,14 @@ function ListeAchat() {
 
     useEffect (() => {
 
-        const eventId = localStorage.getItem("evenetId")
+      const organisateurId = localStorage.getItem("organisateurId");
 
-        fetch(`http://localhost:5000/api/evenements/ListAchat/${eventId}`)
+        if(!organisateurId) {
+          setMessage("Reconecter l'organisateur");
+          return;
+        }
+
+        fetch(`http://localhost:5000/api/evenements/ListAchat/${organisateurId}`)
 
         .then((res) => res.json())
         .then((data) => {
@@ -22,6 +30,25 @@ function ListeAchat() {
         })
         .catch((err) => console.error("Erreur :", err));
     }, []);
+
+    const handleDelete = async (id) => {
+      if (window.confirm("Etes-vous supprimer cet Billet ?")){
+        try{
+          const response = await fetch(`http://localhost:5000/api/evenement/SuprimerBillet/${id}`, {
+            method: "DELETE",
+          });
+          if(response.ok) {
+            alert("Billet supprimé avec succès");
+            // Mettre à jour la liste des événements après suppression
+            setBillet(billet.filter(blt => blt.id !== id));
+          } else {
+            alert("Erreur lors de la suppression de billet");
+          }
+        }catch(error){
+          console.error("Erreur lors de la suppression :", error);
+        }
+      }
+    };
 
   return (
     <div>
@@ -40,7 +67,7 @@ function ListeAchat() {
                 <th>Nom et Prenom</th>
                 <th>Email</th>
                 <th>Nombre de billet</th>
-                <th colSpan={2}> Action </th>
+                <th colSpan={1}> Action </th>
               </tr>
             </thead>
             <tbody>
@@ -48,17 +75,10 @@ function ListeAchat() {
               {billet.length > 0 ? (
                 billet.map((blt) => (
                   <tr key={blt.id}>
-                    <td>{blt.titre}</td>
+                    <td>{blt.Evenement?.titre}</td>
                     <td>{blt.nom}</td>
                     <td>{blt.email}</td>
                     <td>{blt.nombre}</td>
-                    <td>
-                      <Link to={`/ModifierEvenement/${blt.id}`}>
-                        <button>
-                          <CiEdit />
-                        </button>
-                      </Link>
-                    </td>
                     <td>
                       <button onClick={() => handleDelete(blt.id)}>
                         <MdDeleteForever className="bg-red"/>

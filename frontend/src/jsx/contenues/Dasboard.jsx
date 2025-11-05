@@ -7,7 +7,7 @@ import NavBarInterface from "../navaBar/NavBarInterfaceOrg";
 
 function Dashboard() {
   const [nbEvenements, setNbEvenements] = useState(0);
-  const [achats, setAchats] = useState(45); // temporaire si tu n'as pas encore l'API d'achats
+  const [achats, setAchats] = useState(0); // temporaire si tu n'as pas encore l'API d'achats
 
   useEffect(() => {
     const fetchCount = async () => {
@@ -24,7 +24,21 @@ function Dashboard() {
     };
 
     fetchCount();
+
     // setAchats(...) si tu ajoutes plus tard l'API achats
+    const fetchCountAchat = async () => {
+      try {
+        const organisateurId = localStorage.getItem("organisateurId");
+        const res = await fetch(`http://localhost:5000/api/evenements/countAchat/${organisateurId}`);
+        if (!res.ok) throw new Error ("Erreur API");
+        const data = await res.json();
+        setAchats(Number(data.total) || 0);
+      }catch (e) {
+        console.error("Erreur de fetch count billet d'achat", e);
+        setAchats(0);
+      }
+    };
+     fetchCountAchat();
   }, []);
 
   return (
