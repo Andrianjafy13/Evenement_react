@@ -37,7 +37,7 @@ function NavBarInterface ({ onSearch }) {
                 <div className="hidden md:block">
                     <ul className="flex items-center gap-5 text-gray-600">
                         <li><Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline" to="/">Accueil</Link></li>
-                        <li><Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline">About</Link></li>
+                        <li><Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline" id="#About">A propos</Link></li>
                         <li><Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline" to="/evenements">Événements</Link></li>
                         <li><Link className="inline-block py-1 px-3 hover:text-primary font-semibold no-underline" to="/Connexion">Connexion</Link></li>
                     </ul>
